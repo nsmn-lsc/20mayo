@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Feliz Día del Psicólogo - Login</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#FDFBF7',
+                        sage: '#A3B19B',
+                        terra: '#E09F8D',
+                        charcoal: '#2C302E',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-cream text-charcoal min-h-screen flex items-center justify-center font-sans p-4 sm:p-6">
+    <div class="bg-white p-6 sm:p-8 rounded-2xl shadow-lg w-full max-w-md border border-sage/20">
+
+        <div class="text-center mb-8">
+            <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-cream mb-4">
+                <svg class="w-8 h-8 text-terra" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                </svg>
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-semibold text-charcoal">¡Hola!</h1>
+            <p class="text-sm text-gray-500 mt-2">Ingresa para ver tu sorpresa</p>
+        </div>
+
+        {% if error %}
+            <div class="bg-red-50 border border-red-200 text-red-600 px-4 py-3 rounded-lg mb-6 text-sm flex items-start" role="alert">
+                <svg class="w-5 h-5 mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                <span class="block sm:inline mt-0.5">{{ error }}</span>
+            </div>
+        {% endif %}
+
+        <form action="/login" method="post" class="space-y-5">
+            <div>
+                <label for="username" class="block text-sm font-medium mb-1.5 text-gray-700">Usuario</label>
+                <input type="text" id="username" name="username" class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-sage focus:border-transparent transition-all text-base" required autocomplete="username">
+            </div>
+            <div>
+                <label for="password" class="block text-sm font-medium mb-1.5 text-gray-700">Contraseña</label>
+                <input type="password" id="password" name="password" class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-sage focus:border-transparent transition-all text-base" required autocomplete="current-password">
+            </div>
+            <button type="submit" class="w-full bg-sage text-white font-medium py-3 px-4 rounded-xl hover:bg-opacity-90 active:scale-[0.98] transition-all duration-200 shadow-md shadow-sage/30 mt-2">
+                Entrar
+            </button>
+        </form>
+    </div>
+</body>
+</html>

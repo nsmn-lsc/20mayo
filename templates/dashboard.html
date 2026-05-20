@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Feliz Día del Psicólogo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#FDFBF7',
+                        sage: '#A3B19B',
+                        terra: '#E09F8D',
+                        charcoal: '#2C302E',
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Simple script for carousel -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const track = document.getElementById('carousel-track');
+            if (!track) return;
+
+            const prevBtn = document.getElementById('carousel-prev');
+            const nextBtn = document.getElementById('carousel-next');
+            const dots = document.querySelectorAll('.carousel-dot');
+
+            let currentIndex = 0;
+            const items = track.children;
+            const totalItems = items.length;
+
+            function updateCarousel() {
+                track.style.transform = `translateX(-${currentIndex * 100}%)`;
+
+                // Update dots
+                dots.forEach((dot, index) => {
+                    if (index === currentIndex) {
+                        dot.classList.add('bg-terra');
+                        dot.classList.remove('bg-gray-300');
+                    } else {
+                        dot.classList.remove('bg-terra');
+                        dot.classList.add('bg-gray-300');
+                    }
+                });
+            }
+
+            if (prevBtn && nextBtn) {
+                prevBtn.addEventListener('click', () => {
+                    currentIndex = (currentIndex - 1 + totalItems) % totalItems;
+                    updateCarousel();
+                });
+
+                nextBtn.addEventListener('click', () => {
+                    currentIndex = (currentIndex + 1) % totalItems;
+                    updateCarousel();
+                });
+
+                dots.forEach((dot, index) => {
+                    dot.addEventListener('click', () => {
+                        currentIndex = index;
+                        updateCarousel();
+                    });
+                });
+
+                // Auto-advance every 5 seconds
+                setInterval(() => {
+                    currentIndex = (currentIndex + 1) % totalItems;
+                    updateCarousel();
+                }, 5000);
+            }
+        });
+    </script>
+</head>
+<body class="bg-cream text-charcoal min-h-screen font-sans flex flex-col">
+
+    <!-- Navbar -->
+    <nav class="bg-white shadow-sm py-3 px-4 md:py-4 md:px-6 border-b border-sage/20 flex justify-between items-center sticky top-0 z-10">
+        <h1 class="text-lg md:text-xl font-medium text-terra truncate mr-2">Feliz Día del Psicólogo</h1>
+        <a href="/logout" class="text-xs md:text-sm bg-sage/20 text-charcoal px-3 py-1.5 md:py-1 rounded hover:bg-sage/40 transition flex-shrink-0">Cerrar Sesión</a>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-6 md:py-8 max-w-5xl flex-grow">
+
+        <!-- Header -->
+        <header class="text-center mb-8 md:mb-12 mt-2">
+            <h2 class="text-2xl md:text-4xl font-semibold mb-2 text-charcoal px-2 leading-tight">Para la mejor psicóloga</h2>
+            <p class="text-base md:text-lg text-gray-600">Un pequeño espacio para celebrar tu día.</p>
+        </header>
+
+        <!-- Grid Layout -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 md:gap-10">
+
+            <!-- Messages Section -->
+            <section class="lg:col-span-1 space-y-4 md:space-y-6 order-2 lg:order-1">
+                <h3 class="text-xl md:text-2xl font-medium text-sage mb-2 md:mb-4 border-b border-sage/30 pb-2 flex items-center">
+                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                    Cartas
+                </h3>
+                {% if messages %}
+                    <div class="space-y-4 max-h-[600px] overflow-y-auto pr-2 scrollbar-thin">
+                        {% for msg in messages %}
+                            <article class="bg-white p-5 md:p-6 rounded-xl shadow-sm border border-terra/20 hover:shadow-md transition-shadow">
+                                <h4 class="text-base md:text-lg font-medium text-terra mb-2">{{ msg.title }}</h4>
+                                <p class="whitespace-pre-wrap text-sm md:text-base text-gray-700 leading-relaxed">{{ msg.content }}</p>
+                            </article>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="bg-white/50 p-6 rounded-xl border border-dashed border-sage/30 text-center">
+                        <p class="text-gray-500 italic text-sm">No hay mensajes aún.</p>
+                    </div>
+                {% endif %}
+            </section>
+
+            <!-- Gallery Section (Carousel) -->
+            <section class="lg:col-span-2 order-1 lg:order-2 mb-4 lg:mb-0">
+                <h3 class="text-xl md:text-2xl font-medium text-sage mb-2 md:mb-4 border-b border-sage/30 pb-2 flex items-center">
+                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                    Nuestros Recuerdos
+                </h3>
+
+                {% if photos %}
+                    <div class="relative bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden w-full max-w-2xl mx-auto">
+
+                        <!-- Carousel Track -->
+                        <div class="overflow-hidden relative aspect-[4/3] sm:aspect-[16/10] bg-gray-50">
+                            <div id="carousel-track" class="flex transition-transform duration-500 ease-in-out h-full">
+                                {% for photo in photos %}
+                                    <div class="w-full h-full flex-shrink-0 relative group">
+                                        <img src="/static/uploads/{{ photo.filename }}" alt="{{ photo.description or 'Recuerdo' }}" class="absolute inset-0 w-full h-full object-contain bg-black/5">
+                                        {% if photo.description %}
+                                            <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/70 to-transparent p-4 pt-12 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                                                <p class="text-sm md:text-base text-center text-white">{{ photo.description }}</p>
+                                            </div>
+                                        {% endif %}
+                                    </div>
+                                {% endfor %}
+                            </div>
+
+                            <!-- Controls -->
+                            {% if photos|length > 1 %}
+                                <button id="carousel-prev" class="absolute left-2 md:left-4 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white text-charcoal p-2 md:p-3 rounded-full shadow-md transition-all hover:scale-110 focus:outline-none focus:ring-2 focus:ring-sage z-10">
+                                    <svg class="w-5 h-5 md:w-6 md:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                                </button>
+                                <button id="carousel-next" class="absolute right-2 md:right-4 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white text-charcoal p-2 md:p-3 rounded-full shadow-md transition-all hover:scale-110 focus:outline-none focus:ring-2 focus:ring-sage z-10">
+                                    <svg class="w-5 h-5 md:w-6 md:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                                </button>
+                            {% endif %}
+                        </div>
+
+                        <!-- Dots -->
+                        {% if photos|length > 1 %}
+                            <div class="flex justify-center gap-2 p-4 bg-white border-t border-gray-50">
+                                {% for photo in photos %}
+                                    <button class="carousel-dot w-2.5 h-2.5 md:w-3 md:h-3 rounded-full transition-colors {% if loop.first %}bg-terra{% else %}bg-gray-300 hover:bg-gray-400{% endif %}" aria-label="Ir a la foto {{ loop.index }}"></button>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+                {% else %}
+                    <div class="bg-white/50 p-8 rounded-xl border border-dashed border-sage/30 text-center w-full">
+                        <svg class="w-12 h-12 text-sage/40 mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                        <p class="text-gray-500 italic text-sm">No hay fotos en la galería aún.</p>
+                        <p class="text-gray-400 text-xs mt-1">Coloca imágenes en la carpeta static/uploads</p>
+                    </div>
+                {% endif %}
+            </section>
+        </div>
+    </main>
+
+    <footer class="text-center py-6 md:py-8 text-xs md:text-sm text-gray-400 border-t border-sage/10 mt-auto bg-white/50">
+        Hecho con <span class="text-terra">❤️</span> para ti
+    </footer>
+</body>
+</html>

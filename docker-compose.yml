@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  web:
+    build: .
+    container_name: dia_psicologo_app
+    ports:
+      - "8000:8000"
+    volumes:
+      # Montar la base de datos de forma persistente
+      - ./data:/app/data
+      # Montar las imágenes para no perderlas o poder agregarlas desde el host
+      - ./static/uploads:/app/static/uploads
+    environment:
+      - DATABASE_URL=sqlite:////app/data/app.db
+    restart: unless-stopped

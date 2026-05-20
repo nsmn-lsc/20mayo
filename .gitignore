@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+env/
+v打env/
+
+# IDEs (PyCharm)
+.idea/
+.vscode/
+
+# Base de datos local (SQLite)
+*.db
+*.sqlite3
+
+# Archivos multimedia / Fotos de la galería
+static/uploads/*
+# Permitir subir la carpeta vacía usando un archivo .gitkeep si lo deseas
+!static/uploads/.gitkeep
